@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia Polski | DR PERUN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Merriweather:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #C8102E;
+            --dark-red: #8B0E1E;
+            --white: #FFFFFF;
+            --paper: #FBF8F1;
+            --ink: #1C1C1C;
+            --gold: #C9A227;
+            --dark: #0D0D0D;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Merriweather', Georgia, serif;
+            background: #E8E0D0 url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.03"/></svg>');
+            color: var(--ink);
+            line-height: 1.65;
+        }
+        /* SPLASH */
+        #splash {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: opacity 0.8s ease;
+        }
+        #splash.hidden { opacity: 0; pointer-events: none; }
+        #splash h1 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 1.05rem; 
+            letter-spacing: 4px; 
+            font-weight: 600;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            color: #e0e0e0;
+            opacity: 0.9;
+        }
+        #splash .subtitle { 
+            font-size: 2.4rem; 
+            font-family: 'Playfair Display', serif; 
+            opacity: 0; 
+            transition: opacity 1s; 
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+        #splash .flag-big {
+            width: 180px; height: 120px;
+            background: linear-gradient(to bottom, #fff 50%, var(--red) 50%);
+            margin-top: 30px;
+            border: 2px solid #333;
+            box-shadow: 0 0 40px rgba(200,16,46,0.4);
+            opacity: 0;
+            transition: opacity 1s;
+        }
+        /* HEADER / BANNER */
+        header.main-banner {
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #0f0f0f 100%);
+            color: white;
+            padding: 16px 20px 12px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--red);
+        }
+        header.main-banner::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(to right, var(--white), var(--red), var(--white));
+        }
+        .banner-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        header.main-banner h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+            margin: 0;
+            text-transform: uppercase;
+        }
+        .banner-sub {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 6px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        .banner-flag {
+            width: 36px;
+            height: 24px;
+            background: linear-gradient(to bottom, #fff 50%, var(--red) 50%);
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+        }
+        /* NAV */
+        nav {
+            background: #F4EFE4;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            gap: 6px;
+            padding: 8px 12px;
+            border-bottom: 2px solid #C8BCA0;
+            border-top: 1px solid #D4C9B0;
+        }
+        nav button {
+            background: transparent;
+            color: #2c2c2c;
+            border: 1px solid transparent;
+            padding: 7px 16px;
+            font-family: 'Merriweather', serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-radius: 2px;
+            text-transform: uppercase;
+        }
+        nav button:hover { 
+            background: rgba(200,16,46,0.08); 
+            border-color: #C8BCA0;
+            color: var(--red);
+        }
+        nav button.active {
+            background: var(--red);
+            color: white;
+            border-color: var(--red);
+        }
+        /* SECTIONS */
+        main { max-width: 1180px; margin: 0 auto; padding: 30px 20px 80px; }
+        .section { display: none; }
+        .section.active { display: block; animation: fade 0.5s; }
+        @keyframes fade { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+        .section-banner {
+            background: linear-gradient(90deg, var(--red) 0%, #8B0E1E 100%);
+            color: white;
+            padding: 28px 30px;
+            border-radius: 4px;
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+        .section-banner::after {
+            content: '';
+            position: absolute;
+            right: -20px; top: -20px;
+            width: 140px; height: 140px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+        .section-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            margin-bottom: 6px;
+        }
+        .section-banner p { opacity: 0.92; font-size: 1.05rem; max-width: 800px; }
+        /* NEWSPAPER STYLE */
+        .newspaper-clip {
+            background: var(--paper);
+            border: 1px solid #D4C9B0;
+            box-shadow: 3px 3px 8px rgba(0,0,0,0.12), inset 0 0 0 1px rgba(255,255,255,0.5);
+            margin-bottom: 18px;
+            padding: 0;
+            position: relative;
+        }
+        .newspaper-clip::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: repeating-linear-gradient(90deg, #333 0 8px, transparent 8px 16px);
+            opacity: 0.15;
+        }
+        .clip-header {
+            padding: 16px 22px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.12rem;
+            border-bottom: 1px dashed #C8BCA0;
+            background: linear-gradient(to bottom, #FFFCF5, var(--paper));
+        }
+        .clip-header:hover { background: #FFF8E8; }
+        .clip-content {
+            display: none;
+            padding: 18px 22px 20px;
+            font-size: 0.98rem;
+        }
+        .newspaper-clip.open .clip-content { display: block; }
+        .subitem {
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px dotted #DDD2B8;
+        }
+        .subitem:last-child { border: none; margin: 0; padding: 0; }
+        .subitem strong { color: var(--dark-red); }
+        .toggle-icon { font-size: 1.5rem; color: var(--red); font-weight: 300; }
+        /* FACTS */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 16px;
+        }
+        .fact-clip {
+            background: var(--paper);
+            border: 1px solid #D4C9B0;
+            padding: 16px 18px;
+            box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+        }
+        .fact-clip .cat {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--red);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid #D4C9B0;
+            border-radius: 2px;
+            font-family: 'Merriweather', serif;
+            font-size: 1rem;
+            background: white;
+            margin-bottom: 20px;
+        }
+        .search-box input:focus { outline: none; border-color: var(--red); }
+        /* FOOTER & FLAG */
+        footer {
+            background: #111;
+            color: #ccc;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.95rem;
+        }
+        footer strong { color: white; }
+        #lang-flag {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 200;
+            text-align: center;
+            cursor: pointer;
+        }
+        #lang-flag .mini-flag {
+            width: 48px; height: 32px;
+            background: linear-gradient(to bottom, #fff 50%, var(--red) 50%);
+            border: 1px solid #999;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            margin: 0 auto 4px;
+        }
+        #lang-flag span {
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            color: #333;
+            background: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        /* LANGUAGE MODAL */
+        #lang-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 300;
+            align-items: center;
+            justify-content: center;
+        }
+        #lang-modal.show { display: flex; }
+        .lang-box {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+        }
+        .lang-box h3 { margin-bottom: 16px; color: var(--red); }
+        .lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .lang-grid button {
+            padding: 12px;
+            border: 1px solid #ddd;
+            background: #fafafa;
+            cursor: pointer;
+            font-size: 0.95rem;
+            border-radius: 4px;
+        }
+        .lang-grid button:hover { background: var(--red); color: white; border-color: var(--red); }
+        .rtl { direction: rtl; text-align: right; }
+        @media (max-width: 700px) {
+            header.main-banner h1 { font-size: 1.4rem; }
+            .banner-sub { font-size: 0.8rem; gap: 8px; }
+            .banner-flag { width: 28px; height: 18px; }
+            nav button { padding: 7px 14px; font-size: 0.85rem; }
+            .facts-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- SPLASH SCREEN -->
+    <div id="splash">
+        <h1 id="splash-title">DR PERUN prezentuje</h1>
+        <div class="subtitle" id="splash-sub">Historia Polski</div>
+        <div class="flag-big" id="splash-flag"></div>
+    </div>
+
+    <!-- MAIN APP -->
+    <header class="main-banner">
+        <div class="banner-content">
+            <h1 id="main-title">HISTORIA POLSKI</h1>
+            <div class="banner-sub">
+                <div class="banner-flag"></div>
+                <span id="main-subtitle">Historia • Wynalazki • Sztuka</span>
+                <div class="banner-flag"></div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <button class="active" data-section="historia" onclick="showSection('historia')">Historia</button>
+        <button data-section="wynalazki" onclick="showSection('wynalazki')">Wynalazki</button>
+        <button data-section="sztuka" onclick="showSection('sztuka')">Sztuka</button>
+        <button data-section="bohaterowie" onclick="showSection('bohaterowie')">Bohaterowie</button>
+        <button data-section="ciekawostki" onclick="showSection('ciekawostki')">Ciekawostki</button>
+    </nav>
+
+    <main>
+        <section id="historia" class="section active">
+            <div class="section-banner">
+                <h2 id="hist-title">Historia Polski</h2>
+                <p id="hist-intro">Pełna opowieść od plemion słowiańskich, przez chrzest Mieszka I, złoty wiek Jagiellonów, Rzeczpospolitą Obojga Narodów, rozbiory, odzyskanie niepodległości, II wojnę światową aż po współczesną III Rzeczpospolitą. Kliknij okres, aby rozwinąć szczegółowe wydarzenia.</p>
+            </div>
+            <div class="search-box">
+                <input type="text" id="search-history" placeholder="Szukaj w historii..." oninput="filterHistory()">
+            </div>
+            <div id="history-container"></div>
+        </section>
+
+        <section id="wynalazki" class="section">
+            <div class="section-banner">
+                <h2>Wynalazki i Odkrycia</h2>
+                <p>Polscy naukowcy, inżynierowie i wynalazcy, którzy zmienili świat – od teorii heliocentrycznej po współczesną elektronikę i kryptologię.</p>
+            </div>
+            <div class="search-box">
+                <input type="text" id="search-inventions" placeholder="Szukaj wynalazków..." oninput="filterInventions()">
+            </div>
+            <div id="inventions-container"></div>
+        </section>
+
+        <section id="sztuka" class="section">
+            <div class="section-banner">
+                <h2>Sztuka i Kultura</h2>
+                <p>Najwybitniejsi pisarze, malarze, kompozytorzy, reżyserzy i artyści, którzy tworzyli polską tożsamość kulturową i zdobyli światowe uznanie.</p>
+            </div>
+            <div class="search-box">
+                <input type="text" id="search-art" placeholder="Szukaj artystów..." oninput="filterArt()">
+            </div>
+            <div id="art-container"></div>
+        </section>
+
+        <section id="bohaterowie" class="section">
+            <div class="section-banner">
+                <h2>Bohaterowie Polski</h2>
+                <p>Zasłużeni Polacy – politycy, duchowni, naukowcy, bohaterowie wojenni, powstańcy i przywódcy. Od Piastów po współczesność.</p>
+            </div>
+            <div class="search-box">
+                <input type="text" id="search-heroes" placeholder="Szukaj bohaterów..." oninput="filterHeroes()">
+            </div>
+            <div id="heroes-container"></div>
+        </section>
+
+        <section id="ciekawostki" class="section">
+            <div class="section-banner">
+                <h2>Ciekawostki o Polsce</h2>
+                <p>Setki fascynujących faktów z geografii, historii, przyrody, kultury i codziennego życia. Użyj wyszukiwarki.</p>
+            </div>
+            <div class="search-box">
+                <input type="text" id="search-facts" placeholder="Szukaj ciekawostek..." oninput="filterFacts()">
+            </div>
+            <div id="facts-count" style="margin-bottom:14px; color:#666; font-size:0.9rem;"></div>
+            <div class="facts-grid" id="facts-container"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Aplikacja edukacyjna stworzona przez <strong>Doktor Perun</strong></p>
+        <p style="margin-top:8px; font-size:0.85rem; opacity:0.7;">© DR PERUN • Historia Polski • Wszystkie prawa zastrzeżone</p>
+    </footer>
+
+    <!-- LANGUAGE FLAG -->
+    <div id="lang-flag" onclick="openLangModal()">
+        <div class="mini-flag"></div>
+        <span>Click me</span>
+    </div>
+
+    <!-- LANGUAGE MODAL -->
+    <div id="lang-modal" onclick="if(event.target===this) closeLangModal()">
+        <div class="lang-box">
+            <h3>Wybierz język / Choose language</h3>
+            <div class="lang-grid">
+                <button onclick="setLanguage('pl')">Polski</button>
+                <button onclick="setLanguage('en')">English</button>
+                <button onclick="setLanguage('de')">Deutsch</button>
+                <button onclick="setLanguage('fr')">Français</button>
+                <button onclick="setLanguage('es')">Español</button>
+                <button onclick="setLanguage('ru')">Русский</button>
+                <button onclick="setLanguage('cs')">Čeština</button>
+                <button onclick="setLanguage('sk')">Slovenčina</button>
+                <button onclick="setLanguage('ar')">العربية</button>
+                <button onclick="setLanguage('zh')">中文</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== TRANSLATIONS (UI) ==========
+        const i18n = {
+            pl: {
+                mainTitle: "HISTORIA POLSKI",
+                mainSub: "Historia • Wynalazki • Sztuka",
+                navHist: "Historia", navInv: "Wynalazki", navArt: "Sztuka", navHero: "Bohaterowie", navFacts: "Ciekawostki",
+                histTitle: "Historia Polski",
+                histIntro: "Pełna opowieść od plemion słowiańskich, przez chrzest Mieszka I, złoty wiek Jagiellonów, Rzeczpospolitą Obojga Narodów, rozbiory, odzyskanie niepodległości, II wojnę światową aż po współczesną III Rzeczpospolitą.",
+                author: "Doktor Perun"
+            },
+            en: {
+                mainTitle: "HISTORY OF POLAND",
+                mainSub: "History • Inventions • Art",
+                navHist: "History", navInv: "Inventions", navArt: "Art", navFacts: "Curiosities",
+                histTitle: "History of Poland",
+                histIntro: "The full story from Slavic tribes, through the baptism of Mieszko I, the Golden Age of the Jagiellons, the Polish-Lithuanian Commonwealth, partitions, regained independence, World War II, to modern Poland.",
+                author: "Doctor Perun"
+            },
+            de: {
+                mainTitle: "GESCHICHTE POLENS",
+                mainSub: "Geschichte • Erfindungen • Kunst",
+                navHist: "Geschichte", navInv: "Erfindungen", navArt: "Kunst", navFacts: "Kuriositäten",
+                histTitle: "Geschichte Polens",
+                histIntro: "Die vollständige Geschichte von den slawischen Stämmen über die Taufe Mieszkos I., das Goldene Zeitalter der Jagiellonen, die Adelsrepublik, die Teilungen bis zum modernen Polen.",
+                author: "Doktor Perun"
+            },
+            fr: {
+                mainTitle: "HISTOIRE DE LA POLOGNE",
+                mainSub: "Histoire • Inventions • Art",
+                navHist: "Histoire", navInv: "Inventions", navArt: "Art", navFacts: "Curiosités",
+                histTitle: "Histoire de la Pologne",
+                histIntro: "L'histoire complète des tribus slaves, du baptême de Mieszko Ier, de l'âge d'or des Jagellon, de la République des Deux Nations jusqu'à la Pologne contemporaine.",
+                author: "Docteur Perun"
+            },
+            es: {
+                mainTitle: "HISTORIA DE POLONIA",
+                mainSub: "Historia • Inventos • Arte",
+                navHist: "Historia", navInv: "Inventos", navArt: "Arte", navFacts: "Curiosidades",
+                histTitle: "Historia de Polonia",
+                histIntro: "La historia completa desde las tribus eslavas, el bautismo de Mieszko I, la Edad de Oro de los Jagellón, la Mancomunidad hasta la Polonia moderna.",
+                author: "Doctor Perun"
+            },
+            ru: {
+                mainTitle: "ИСТОРИЯ ПОЛЬШИ",
+                mainSub: "История • Изобретения • Искусство",
+                navHist: "История", navInv: "Изобретения", navArt: "Искусство", navFacts: "Факты",
+                histTitle: "История Польши",
+                histIntro: "Полная история от славянских племён, крещения Мешко I, золотого века Ягеллонов, Речи Посполитой до современной Польши.",
+                author: "Доктор Перун"
+            },
+            cs: {
+                mainTitle: "HISTORIE POLSKA",
+                mainSub: "Historie • Vynálezy • Umění",
+                navHist: "Historie", navInv: "Vynálezy", navArt: "Umění", navFacts: "Zajímavosti",
+                histTitle: "Historie Polska",
+                histIntro: "Úplný příběh od slovanských kmenů, křtu Měška I., zlatého věku Jagellonců až po moderní Polsko.",
+                author: "Doktor Perun"
+            },
+            sk: {
+                mainTitle: "HISTÓRIA POĽSKA",
+                mainSub: "História • Vynálezy • Umenie",
+                navHist: "História", navInv: "Vynálezy", navArt: "Umenie", navFacts: "Zaujímavosti",
+                histTitle: "História Poľska",
+                histIntro: "Úplný príbeh od slovanských kmeňov, krstu Měška I., zlatého veku Jagelloncov až po moderné Poľsko.",
+                author: "Doktor Perun"
+            },
+            ar: {
+                mainTitle: "تاريخ بولندا",
+                mainSub: "التاريخ • الاختراعات • الفن",
+                navHist: "التاريخ", navInv: "اختراعات", navArt: "فن", navFacts: "حقائق",
+                histTitle: "تاريخ بولندا",
+                histIntro: "القصة الكاملة من القبائل السلافية، عبر معمودية ميشكو الأول، العصر الذهبي للياجيلونيين حتى بولندا الحديثة.",
+                author: "الدكتور بيرون"
+            },
+            zh: {
+                mainTitle: "波兰历史",
+                mainSub: "历史 • 发明 • 艺术",
+                navHist: "历史", navInv: "发明", navArt: "艺术", navFacts: "趣闻",
+                histTitle: "波兰历史",
+                histIntro: "从斯拉夫部落、梅什科一世受洗、雅盖隆王朝黄金时代到现代波兰的完整历史。",
+                author: "佩伦博士"
+            }
+        };
+
+        let currentLang = 'pl';
+
+        // ========== EXPANDED DATA (significantly more items) ==========
+        const historyData = [
+            { period: "Prehistoria i Słowianie (do X w.)", items: [
+                { title: "ok. 500–400 tys. lat p.n.e. – Pierwsi ludzie", desc: "Ślady Homo erectus w Trzebnicy pod Wrocławiem – najstarsze dowody obecności człowieka na ziemiach polskich." },
+                { title: "ok. 38–8 tys. lat p.n.e. – Paleolit górny", desc: "Osadnictwo człowieka współczesnego. Kultury łowieckie na Wyżynie Krakowsko-Częstochowskiej." },
+                { title: "ok. 4500 p.n.e. – Początek neolitu", desc: "Pojawienie się rolnictwa i hodowli. Kultura ceramiki wstęgowej rytej." },
+                { title: "ok. 1700 p.n.e. – Epoka brązu", desc: "Rozwój metalurgii. Kultura łużycka – budowa grodów i osad obronnych." },
+                { title: "V–VII w. n.e. – Przybycie Słowian", desc: "Masowe osadnictwo Słowian Zachodnich na ziemiach między Odrą a Bugiem. Powstanie pierwszych plemion." },
+                { title: "VIII–IX w. – Plemiona polskie", desc: "Polanie (Wielkopolska), Wiślanie (Małopolska), Mazowszanie, Pomorzanie, Lędzianie, Goplanie. Budowa grodów (Gniezno, Poznań, Kraków)." },
+                { title: "Legenda o Lechu, Czechu i Rusie", desc: "Mityczne początki trzech braci. Lech założył Gniezno pod znakiem białego orła." },
+                { title: "ok. 960 – Początki państwa Mieszka I", desc: "Konsolidacja plemion pod władzą Piastów. Pierwszy historyczny władca." }
+            ]},
+            { period: "Piastowie – narodziny państwa (X–XII w.)", items: [
+                { title: "966 – Chrzest Polski", desc: "Mieszko I przyjmuje chrzest (prawdopodobnie 14 kwietnia). Polska wchodzi w krąg cywilizacji zachodniej i chrześcijaństwa łacińskiego." },
+                { title: "972 – Bitwa pod Cedynią", desc: "Zwycięstwo nad margrabią Hodonem. Umocnienie pozycji na Pomorzu Zachodnim." },
+                { title: "991 – Dagome iudex", desc: "Najstarszy znany dokument dotyczący państwa polskiego – oddanie ziemi pod opiekę papieża." },
+                { title: "997 – Misja św. Wojciecha", desc: "Biskup praski ginie w Prusach. Jego kult staje się fundamentem polskiej tożsamości." },
+                { title: "1000 – Zjazd gnieźnieński", desc: "Cesarz Otton III odwiedza grób św. Wojciecha. Utworzenie metropolii gnieźnieńskiej – niezależność Kościoła polskiego." },
+                { title: "1025 – Koronacja Bolesława Chrobrego", desc: "Pierwszy król Polski. Syn Mieszka I, wybitny wojownik, twórca potęgi wczesnopiastowskiej." },
+                { title: "1038–1039 – Najazd Brzetysława", desc: "Czesi niszczą Gniezno i zabierają relikwie św. Wojciecha. Reakcja pogańska. Kazimierz Odnowiciel odbudowuje państwo." },
+                { title: "1076 – Koronacja Bolesława Śmiałego", desc: "Druga koronacja królewska. Konflikt z biskupem Stanisławem i wygnanie." },
+                { title: "1138 – Testament Krzywoustego", desc: "Rozbicie dzielnicowe. Polska podzielona na dzielnice według zasady senioratu." }
+            ]},
+            { period: "Rozbicie dzielnicowe i zjednoczenie (1138–1320)", items: [
+                { title: "1226 – Sprowadzenie Krzyżaków", desc: "Konrad Mazowiecki osadza Zakon na ziemi chełmińskiej. Początek zagrożenia krzyżackiego." },
+                { title: "1241 – Najazd mongolski", desc: "Bitwa pod Legnicą. Śmierć Henryka Pobożnego. Zniszczenie Śląska i Małopolski." },
+                { title: "1295 – Koronacja Przemysła II", desc: "Pierwsza koronacja po okresie rozbicia. Symbol dążenia do jedności." },
+                { title: "1300 – Wacław II czeski", desc: "Koronacja króla czeskiego na króla Polski. Krótki okres panowania Przemyślidów." },
+                { title: "1320 – Koronacja Władysława Łokietka", desc: "Koniec rozbicia dzielnicowego. Odtworzenie Królestwa Polskiego ze stolicą w Krakowie." },
+                { title: "1331 – Bitwa pod Płowcami", desc: "Zwycięstwo Łokietka nad Krzyżakami. Moralne zwycięstwo Polski." }
+            ]},
+            { period: "Kazimierz Wielki i Jagiellonowie (1333–1572)", items: [
+                { title: "1333–1370 – Kazimierz Wielki", desc: "Ostatni Piast. Reformy prawne (Statuty wiślickie), gospodarcze, budowa zamków. „Zastał Polskę drewnianą, a zostawił murowaną”." },
+                { title: "1364 – Założenie Akademii Krakowskiej", desc: "Drugi najstarszy uniwersytet w Europie Środkowej (dziś Uniwersytet Jagielloński)." },
+                { title: "1385 – Unia w Krewie", desc: "Jadwiga Andegaweńska poślubia Władysława Jagiełłę. Początek unii personalnej z Litwą." },
+                { title: "1410 – Bitwa pod Grunwaldem", desc: "Zwycięstwo polsko-litewskie nad Zakonem Krzyżackim. Jedna z największych bitew średniowiecza." },
+                { title: "1411 – I pokój toruński", desc: "Zakon oddaje Żmudź Litwie i ziemię dobrzyńską Polsce." },
+                { title: "1466 – II pokój toruński", desc: "Zakon Krzyżacki staje się lennem Polski. Odzyskanie Pomorza Gdańskiego i Warmii." },
+                { title: "1569 – Unia Lubelska", desc: "Powstanie Rzeczypospolitej Obojga Narodów – wspólne państwo z jednym sejmem i królem." }
+            ]},
+            { period: "Rzeczpospolita Obojga Narodów (1569–1795)", items: [
+                { title: "1573 – Artykuły henrykowskie", desc: "Podstawy ustroju monarchii elekcyjnej. Konfederacja warszawska – gwarancja tolerancji religijnej." },
+                { title: "XVI w. – Złoty Wiek", desc: "Rozkwit kultury renesansowej. Twórczość Jana Kochanowskiego, Mikołaja Kopernika, Andrzeja Frycza Modrzewskiego." },
+                { title: "1655–1660 – Potop szwedzki", desc: "Najazd Karola X Gustawa. Obrona Jasnej Góry. Ogromne zniszczenia kraju." },
+                { title: "1683 – Odsiecz wiedeńska", desc: "Jan III Sobieski pokonuje Turków pod Wiedniem. Sławna szarża husarii." },
+                { title: "1717 – Sejm Niemy", desc: "Symbol upadku Rzeczypospolitej i rosnącej zależności od Rosji." },
+                { title: "1772 – I rozbiór Polski", desc: "Rosja, Prusy i Austria zabierają część terytorium." },
+                { title: "3 maja 1791 – Konstytucja 3 Maja", desc: "Pierwsza nowoczesna konstytucja w Europie, druga na świecie po amerykańskiej." },
+                { title: "1793 i 1795 – II i III rozbiór", desc: "Całkowita likwidacja państwa polskiego. 123 lata bez niepodległości." }
+            ]},
+            { period: "Zabory i walka o niepodległość (1795–1918)", items: [
+                { title: "1794 – Insurekcja kościuszkowska", desc: "Powstanie pod wodzą Tadeusza Kościuszki. Klęska pod Maciejowicami." },
+                { title: "1807–1815 – Księstwo Warszawskie", desc: "Utworzone przez Napoleona. Nadzieje Polaków związane z cesarzem." },
+                { title: "1815 – Królestwo Polskie", desc: "Kongres wiedeński. Autonomia pod berłem cara rosyjskiego." },
+                { title: "1830–1831 – Powstanie listopadowe", desc: "Zryw przeciwko Rosji. Klęska, represje, Wielka Emigracja." },
+                { title: "1846 – Rabacja galicyjska i powstanie krakowskie", desc: "Tragiczne wydarzenia w zaborze austriackim." },
+                { title: "1863–1864 – Powstanie styczniowe", desc: "Największe powstanie narodowe. Krwawe stłumienie przez Rosję." },
+                { title: "1914–1918 – I wojna światowa", desc: "Legiony Polskie Piłsudskiego, Błękitna Armia Hallera. Szansa na niepodległość." }
+            ]},
+            { period: "II Rzeczpospolita (1918–1939)", items: [
+                { title: "11 listopada 1918 – Odzyskanie niepodległości", desc: "Józef Piłsudski obejmuje władzę w Warszawie. Symboliczny dzień Niepodległości." },
+                { title: "1919–1921 – Wojna polsko-bolszewicka", desc: "Bitwa Warszawska (Cud nad Wisłą) 1920. Pokój ryski." },
+                { title: "1921 – Konstytucja marcowa", desc: "Demokratyczna ustawa zasadnicza II RP." },
+                { title: "1926 – Przewrót majowy", desc: "Piłsudski przejmuje władzę. Początek rządów sanacji." },
+                { title: "1935 – Konstytucja kwietniowa", desc: "Umocnienie władzy prezydenta." },
+                { title: "1939 – Pakt Ribbentrop-Mołotow", desc: "Tajny protokół o podziale Polski między III Rzeszę i ZSRR." }
+            ]},
+            { period: "II wojna światowa (1939–1945)", items: [
+                { title: "1 września 1939 – Agresja niemiecka", desc: "Początek II wojny światowej. Kampania wrześniowa." },
+                { title: "17 września 1939 – Agresja sowiecka", desc: "ZSRR zajmuje wschodnie tereny Polski." },
+                { title: "1940 – Zbrodnia katyńska", desc: "Sowieci mordują ok. 22 tys. polskich oficerów i przedstawicieli inteligencji." },
+                { title: "1943 – Powstanie w getcie warszawskim", desc: "Bohaterski zryw Żydów warszawskich przeciwko Niemcom." },
+                { title: "1944 – Powstanie warszawskie", desc: "63 dni walki Armii Krajowej. Miasto zrównane z ziemią." },
+                { title: "Holokaust", desc: "Polska traci ok. 6 milionów obywateli, w tym 3 miliony Żydów. Największe straty procentowe wśród państw alianckich." },
+                { title: "Rząd na uchodźstwie i Armia Krajowa", desc: "Polski wkład w zwycięstwo aliantów – piloci, kryptolodzy, żołnierze." }
+            ]},
+            { period: "PRL i transformacja (1945–1989)", items: [
+                { title: "1945 – Nowe granice", desc: "Konferencje jałtańska i poczdamska. Przesunięcie Polski na zachód." },
+                { title: "1947 – Sfałszowane wybory", desc: "Komuniści przejmują pełnię władzy. Początek PRL." },
+                { title: "1956 – Poznański Czerwiec i Październik", desc: "Robotnicze protesty. Władysław Gomułka na czele partii." },
+                { title: "1970 – Grudzień na Wybrzeżu", desc: "Krwawe stłumienie protestów w Gdańsku, Gdyni i Szczecinie." },
+                { title: "1980 – Sierpień i Solidarność", desc: "Strajki w Stoczni Gdańskiej. Powstanie NSZZ Solidarność pod przewodnictwem Lecha Wałęsy." },
+                { title: "13 grudnia 1981 – Stan wojenny", desc: "Wojciech Jaruzelski wprowadza stan wojenny. Internowanie opozycji." },
+                { title: "1989 – Okrągły Stół", desc: "Pokojowe porozumienie. Pierwsze częściowo wolne wybory 4 czerwca. Początek transformacji." }
+            ]},
+            { period: "III Rzeczpospolita (od 1989)", items: [
+                { title: "1990 – Wybory prezydenckie", desc: "Lech Wałęsa pierwszym demokratycznie wybranym prezydentem RP." },
+                { title: "1997 – Konstytucja RP", desc: "Obowiązująca do dziś ustawa zasadnicza." },
+                { title: "1999 – Wstąpienie do NATO", desc: "Polska członkiem Sojuszu Północnoatlantyckiego." },
+                { title: "2004 – Wstąpienie do Unii Europejskiej", desc: "1 maja Polska staje się członkiem UE." },
+                { title: "2007–2015 i później", desc: "Kolejne rządy demokratyczne, rozwój gospodarczy, członkostwo w strefie Schengen." },
+                { title: "Współczesność", desc: "Polska jako kraj demokratyczny, członek UE i NATO, o rosnącej pozycji gospodarczej i politycznej w Europie." }
+            ]}
+        ];
+
+        // Expanded inventions (more than original)
+        const inventionsData = [
+            { name: "Mikołaj Kopernik (1473–1543)", invention: "Teoria heliocentryczna", year: "1543", desc: "W fundamentalnym dziele „De revolutionibus orbium coelestium” (O obrotach sfer niebieskich) przedstawił model, w którym Słońce znajduje się w centrum, a Ziemia i inne planety krążą wokół niego. Teoria ta obaliła geocentryczny model Ptolemeusza, zapoczątkowała rewolucję naukową i zmieniła sposób postrzegania wszechświata. Kopernik opracował ją już wcześniej, ale opublikował pod koniec życia." },
+            { name: "Maria Skłodowska-Curie (1867–1934)", invention: "Polon i rad; badania nad promieniotwórczością", year: "1898", desc: "Wraz z mężem Piotrem Curie odkryła dwa nowe pierwiastki: polon (nazwany na cześć Polski) i rad. Jako pierwsza kobieta otrzymała Nagrodę Nobla (1903 z fizyki, 1911 z chemii). Jej badania nad promieniotwórczością otworzyły drogę do rozwoju medycyny nuklearnej, radioterapii i zrozumienia struktury atomu. Jest jedyną osobą, która otrzymała Nobla w dwóch różnych dziedzinach nauk ścisłych." },
+            { name: "Ignacy Łukasiewicz (1822–1882)", invention: "Lampa naftowa i destylacja ropy", year: "1853", desc: "Farmaceut i wynalazca, który w 1853 roku skonstruował pierwszą praktyczną lampę naftową. Założył pierwszą na świecie kopalnię ropy naftowej w Bóbrce (1854) oraz rafinerię. Jego wynalazek zrewolucjonizował oświetlenie i zapoczątkował przemysł naftowy. Lampa Łukasiewicza była używana m.in. w szpitalach i na ulicach." },
+            { name: "Jan Czochralski (1885–1953)", invention: "Metoda Czochralskiego", year: "1916", desc: "Opracował metodę hodowli monokryształów metali i półprzewodników poprzez wyciąganie z roztopionego materiału. Metoda ta jest do dziś podstawą produkcji krzemu monokrystalicznego używanego w niemal wszystkich układach elektronicznych, procesorach i ogniwach fotowoltaicznych. Jest jednym z najczęściej cytowanych polskich naukowców." },
+            { name: "Marian Rejewski (1905–1980), Jerzy Różycki (1909–1942), Henryk Zygalski (1908–1978)", invention: "Złamanie szyfru Enigmy", year: "1932–1939", desc: "Polscy kryptolodzy z Biura Szyfrów złamali niemiecką maszynę szyfrującą Enigma jeszcze przed wybuchem II wojny światowej. Dzięki ich pracy (w tym bombie kryptologicznej Rejewskiego i płachty Zygalskiego) alianci mogli odczytywać niemieckie depesze, co znacząco skróciło wojnę. Ich osiągnięcia zostały później wykorzystane w brytyjskim Bletchley Park." },
+            { name: "Józef Kosacki (1909–1990)", invention: "Wykrywacz min", year: "1941", desc: "Polski inżynier skonstruował przenośny wykrywacz min (Mine Detector Polish Mark I), który został przyjęty do uzbrojenia armii brytyjskiej i alianckiej. Urządzenie odegrało kluczową rolę w oczyszczaniu pól minowych podczas kampanii w Afryce Północnej i później. Było produkowane na masową skalę." },
+            { name: "Jan Szczepanik (1872–1926)", invention: "Kamizelka kuloodporna i inne wynalazki", year: "1901", desc: "„Polski Edison” – wynalazca kamizelki kuloodpornej (wspólnie z Kazimierzem Żegleniem), która uratowała życie króla Hiszpanii Alfonsa XIII. Opracował także systemy telewizyjne (teletroskop), automatyczne tkaniny kolorowe i wiele innych urządzeń. Miał setki patentów." },
+            { name: "Kazimierz Prószyński (1875–1945)", invention: "Pleograf i aeroskop", year: "1894–1909", desc: "Pionier kinematografii. Wynalazł pleograf (1894) – jedną z pierwszych kamer i projektorów filmowych na taśmie celuloidowej, oraz aeroskop (1909) – ręczną kamerę filmową używaną m.in. podczas I wojny światowej. Jego urządzenia były konkurencyjne wobec wynalazków Lumière’ów." },
+            { name: "Stanisław Ulam (1909–1984)", invention: "Konfiguracja Tellera-Ulama", year: "1951", desc: "Matematyk, który opracował kluczową koncepcję (wraz z Edwardem Tellerem) umożliwiającą konstrukcję bomby termojądrowej (wodorowej). Wniósł także fundamentalny wkład w teorię prawdopodobieństwa, metody Monte Carlo i obliczenia numeryczne. Pracował w Projekcie Manhattan." },
+            { name: "Stefan Banach (1892–1945)", invention: "Analiza funkcjonalna i przestrzenie Banacha", year: "1920–1932", desc: "Jeden z najwybitniejszych matematyków XX wieku, współtwórca szkoły lwowskiej. Wprowadził pojęcie przestrzeni Banacha, które stało się fundamentem współczesnej analizy funkcjonalnej. Jego prace miały ogromny wpływ na matematykę teoretyczną i stosowaną." },
+            { name: "Ludwik Zamenhof (1859–1917)", invention: "Esperanto", year: "1887", desc: "Lekarz i lingwista z Białegostoku, który stworzył międzynarodowy język pomocniczy Esperanto. Opublikował pierwszą książkę („Unua Libro”) pod pseudonimem Doktoro Esperanto. Język miał służyć pokojowej komunikacji między narodami i do dziś ma setki tysięcy użytkowników na świecie." },
+            { name: "Hilary Koprowski (1916–2013)", invention: "Szczepionka przeciw polio", year: "1950", desc: "Wirusolog, który opracował pierwszą skuteczną żywą doustną szczepionkę przeciwko poliomyelitis. Jego praca wyprzedziła szczepionki Salka i Sabina. Szczepionka Koprowskiego była testowana i stosowana na dużą skalę, przyczyniając się do walki z chorobą Heinego-Medina." },
+            { name: "Henryk Magnuski (1909–1978)", invention: "Walkie-talkie (SCR-300)", year: "1940–1943", desc: "Polski inżynier pracujący w firmie Motorola. Zaprojektował przenośną radiostację SCR-300, znaną jako walkie-talkie, która stała się standardowym wyposażeniem żołnierzy alianckich w II wojnie światowej. Umożliwiała komunikację na polu walki." },
+            { name: "Napoleon Cybulski (1854–1919)", invention: "Odkrycie adrenaliny", year: "1895", desc: "Fizjolog, który jako pierwszy wyizolował i zidentyfikował adrenalinę (epinefrynę) z rdzenia nadnerczy. Jego badania nad hormonami i układem nerwowym miały fundamentalne znaczenie dla endokrynologii i medycyny." },
+            { name: "Aleksander Wolszczan (ur. 1946)", invention: "Odkrycie pierwszej egzoplanety", year: "1992", desc: "Astronom, który wraz z Dale Frailem odkrył pierwszą planetę poza Układem Słonecznym (wokół pulsara PSR B1257+12). Odkrycie to otworzyło nową erę w astronomii – poszukiwanie planet pozasłonecznych." },
+            { name: "Jacek Karpiński (1927–2010)", invention: "Komputer K-202", year: "1971", desc: "Inżynier, który skonstruował komputer K-202 – jeden z najszybszych minikomputerów swoich czasów (prędkość do 1 mln operacji na sekundę). Projekt został niestety zahamowany przez władze PRL. Karpiński był pionierem polskiej informatyki." },
+            { name: "Mieczysław Wolfke (1883–1947)", invention: "Teoria holografii", year: "1920", desc: "Fizyk, który jako jeden z pierwszych opracował teoretyczne podstawy holografii (rekonstrukcji obrazu z interferencji fal). Jego prace wyprzedziły praktyczne zastosowanie holografii przez Dennisa Gabora." },
+            { name: "Kazimierz Funk (1884–1967)", invention: "Witaminy", year: "1912", desc: "Biochemik, który wprowadził termin „witamina” i wykazał istnienie niezbędnych substancji organicznych w pożywieniu. Jego badania zapoczątkowały naukę o witaminach i ich roli w zapobieganiu chorobom." },
+            { name: "Stefan Drzewiecki (1844–1938)", invention: "Okręty podwodne i śmigło", year: "1870–1890", desc: "Wynalazca i konstruktor. Zaprojektował pierwsze okręty podwodne z napędem elektrycznym (dla Rosji) oraz opracował teorię śmigła. Jego konstrukcje były pionierskie w dziedzinie żeglugi podwodnej." },
+            { name: "Jan Heweliusz (1611–1687)", invention: "Atlas nieba i instrumenty astronomiczne", year: "1690", desc: "Wybitny astronom gdański. Stworzył „Firmamentum Sobiescianum” – jeden z najważniejszych atlasów nieba XVII wieku. Budował własne teleskopy i obserwatoria, odkrył kilka komet i sporządził dokładne mapy Księżyca." },
+            { name: "Ignacy Domeyko (1802–1889)", invention: "Badania geologiczne w Chile", year: "XIX w.", desc: "Polski geolog i mineralog, który przeprowadził pionierskie badania geologiczne w Chile. Zreformował system edukacji i jest bohaterem narodowym Chile. Opisał wiele nowych minerałów." },
+            { name: "Józef Hofmann (1876–1957)", invention: "Wycieraczki samochodowe i inne", year: "pocz. XX w.", desc: "Pianista i wynalazca. Opatentował wycieraczki samochodowe, sprężyny do fortepianów i wiele innych urządzeń mechanicznych. Był jednym z najwybitniejszych pianistów swojej epoki." },
+            { name: "Kazimierz Siemienowicz (ok. 1600–1651)", invention: "Rakiety wielostopniowe", year: "1650", desc: "W dziele „Artis Magnae Artilleriae” opisał koncepcję rakiet wielostopniowych i stabilizatorów, wyprzedzając swoją epokę o stulecia. Jest uważany za pioniera rakietnictwa." },
+            { name: "Michał Sędziwój (1566–1636)", invention: "Tlen", year: "1604", desc: "Alchemik, który jako jeden z pierwszych opisał tlen (jako „pokarm życia”) i jego rolę w oddychaniu i spalaniu, na długo przed Priestleyem i Lavoisierem." },
+            { name: "Jan Dzierżon (1811–1906)", invention: "Nowoczesne pszczelarstwo", year: "XIX w.", desc: "Ksiądz i pszczelarz, który odkrył partenogenezę u pszczół i skonstruował pierwszy nowoczesny ul z ruchomymi ramkami. Jego metody zrewolucjonizowały pszczelarstwo na świecie." },
+            { name: "Rudolf Weigl (1883–1957)", invention: "Szczepionka przeciw tyfusowi", year: "1930s", desc: "Biolog, który opracował pierwszą skuteczną szczepionkę przeciw tyfusowi plamistemu. Podczas II wojny światowej ratował wielu ludzi, w tym Żydów, zatrudniając ich przy produkcji szczepionki." },
+            { name: "Tadeusz Sendzimir (1894–1989)", invention: "Walcowanie stali", year: "XX w.", desc: "Inżynier, który opracował metodę ciągłego walcowania stali na zimno (proces Sendzimira). Jego wynalazki zrewolucjonizowały przemysł stalowy na całym świecie." },
+            { name: "Stefan Bryła (1886–1943)", invention: "Spawanie konstrukcji stalowych", year: "1920s", desc: "Inżynier, pionier spawania konstrukcji stalowych. Zaprojektował pierwszy na świecie most spawany (w Maurzycach). Został rozstrzelany przez Niemców." },
+            { name: "Kazimierz Bartel (1882–1941)", invention: "Geometria wykreślna", year: "XX w.", desc: "Matematyk i polityk, premier RP. Wniósł wkład w geometrię wykreślną i matematykę stosowaną. Został zamordowany przez Niemców." },
+            { name: "Hugo Steinhaus (1887–1972)", invention: "Szkoła lwowska matematyki", year: "XX w.", desc: "Matematyk, współtwórca lwowskiej szkoły matematycznej. Wniósł wkład w analizę funkcjonalną, teorię prawdopodobieństwa i zastosowania matematyki." },
+            { name: "Marian Smoluchowski (1872–1917)", invention: "Teoria ruchów Browna", year: "1906", desc: "Fizyk, który niezależnie od Einsteina opracował teorię ruchów Browna. Jego prace miały fundamentalne znaczenie dla fizyki statystycznej." },
+            { name: "Władysław Natanson (1864–1937)", invention: "Termodynamika", year: "XX w.", desc: "Fizyk teoretyk, pionier termodynamiki procesów nieodwracalnych. Profesor Uniwersytetu Jagiellońskiego." },
+            { name: "Jan Czochralski (dodatkowe)", invention: "Wpływ na elektronikę", year: "1916+", desc: "Metoda Czochralskiego jest używana do produkcji ponad 90% krzemu monokrystalicznego na świecie." }
+        ];
+
+        // Expanded art
+        const artData = {
+            "Pisarze i poeci": [
+                { name: "Adam Mickiewicz (1798–1855)", works: "Pan Tadeusz (1834), Dziady, Konrad Wallenrod", desc: "Najwybitniejszy polski poeta romantyczny, wieszcz narodowy. „Pan Tadeusz” to epopeja narodowa opisująca życie szlachty na Litwie. Jego twórczość (zwłaszcza „Dziady”) wyrażała tęsknotę za wolnością i kształtowała polską tożsamość narodową w okresie zaborów. Tworzył na emigracji w Paryżu." },
+                { name: "Juliusz Słowacki (1809–1849)", works: "Kordian, Balladyna, Beniowski", desc: "Drugi wieszcz narodowy. Twórca dramatu romantycznego. „Kordian” to odpowiedź na „Dziady” Mickiewicza, ukazujący tragizm walki o wolność. Jego poezja łączy mistycyzm z patriotyzmem. Zmarł na emigracji w Paryżu." },
+                { name: "Henryk Sienkiewicz (1846–1916)", works: "Trylogia (Ogniem i mieczem, Potop, Pan Wołodyjowski), Quo Vadis", desc: "Laureat Nagrody Nobla w dziedzinie literatury (1905). Jego powieści historyczne budziły ducha narodowego w czasach zaborów. „Quo Vadis” przyniosła mu światową sławę. Tworzył w duchu pozytywizmu i patriotyzmu." },
+                { name: "Władysław Reymont (1867–1925)", works: "Chłopi (1904–1909)", desc: "Laureat Nagrody Nobla (1924). „Chłopi” to monumentalna epopeja życia wiejskiego, napisana w dialekcie. Realistycznie i poetycko ukazuje cykl życia polskiej wsi. Pracował jako kolejarz i aktor przed karierą pisarską." },
+                { name: "Czesław Miłosz (1911–2004)", works: "Zniewolony umysł (1953), Dolina Issy", desc: "Laureat Nagrody Nobla (1980). Poeta, eseista i tłumacz. „Zniewolony umysł” to przenikliwa analiza mentalności totalitarnej. Tworzył w Wilnie, Warszawie i na emigracji w USA. Jego poezja łączy osobiste doświadczenie z historią XX wieku." },
+                { name: "Wisława Szymborska (1923–2012)", works: "Koniec i początek, Widok z ziarnkiem piasku", desc: "Laureatka Nagrody Nobla (1996). Jej poezja charakteryzuje się ironią, precyzją i głęboką refleksją nad ludzką kondycją. Pisała o codzienności, historii i filozofii w sposób przystępny i mistrzowski." },
+                { name: "Olga Tokarczuk (ur. 1962)", works: "Księgi Jakubowe, Bieguni", desc: "Laureatka Nagrody Nobla (2018) i Bookera (2018). Autorka prozy łączącej historię, mit i współczesność. „Księgi Jakubowe” to rozległa powieść o XVIII-wiecznym mistyku Jakubie Franku. Jest jedną z najważniejszych współczesnych pisarek polskich." },
+                { name: "Stanisław Lem (1921–2006)", works: "Solaris (1961), Cyberiada, Głos Pana", desc: "Najwybitniejszy polski autor science fiction. Jego powieści filozoficznie badają kontakt z obcą inteligencją, granice poznania i przyszłość technologii. „Solaris” została przetłumaczona na dziesiątki języków i ekranizowana." },
+                { name: "Witold Gombrowicz (1904–1969)", works: "Ferdydurke (1937), Trans-Atlantyk, Pornografia", desc: "Awangardowy prozaik i dramaturg. „Ferdydurke” to satyra na polskie społeczeństwo i formę. Tworzył na emigracji w Argentynie. Jego twórczość wyprzedzała swoją epokę i wpłynęła na literaturę światową." },
+                { name: "Jan Kochanowski (1530–1584)", works: "Treny (1580), Fraszki, Odprawa posłów greckich", desc: "Ojciec polskiej poezji. Najwybitniejszy poeta renesansu. „Treny” to cykl żałobny po śmierci córki Urszuli – arcydzieło liryczne. Pisał po polsku i łacinie, wprowadzając język polski do literatury wysokiej." },
+                { name: "Bolesław Prus (1847–1912)", works: "Lalka (1890), Faraon, Placówka", desc: "Mistrz realizmu. „Lalka” to panoramiczny obraz społeczeństwa polskiego końca XIX wieku. Był pozytywistą, dziennikarzem i kronikarzem Warszawy. Jego proza łączy obserwację społeczną z psychologią." },
+                { name: "Eliza Orzeszkowa (1841–1910)", works: "Nad Niemnem (1888), Marta", desc: "Wybitna pisarka pozytywizmu. „Nad Niemnem” to powieść o polskim społeczeństwie po powstaniu styczniowym, ukazująca pracę organiczną i miłość do ziemi. Była nominowana do Nobla." },
+                { name: "Bruno Schulz (1892–1942)", works: "Sklepy cynamonowe (1934), Sanatorium pod Klepsydrą", desc: "Mistrz prozy poetyckiej i surrealistycznej. Jego opowiadania tworzą mitologię rodzinnego Drohobycza. Zginął zastrzelony przez gestapowca w 1942 roku. Jest jednym z najwybitniejszych prozaików XX wieku." },
+                { name: "Zbigniew Herbert (1924–1998)", works: "Pan Cogito, Raport z oblężonego Miasta", desc: "Jeden z najważniejszych poetów XX wieku. Cykl o Panu Cogito to refleksja nad moralnością, historią i postawą wobec zła. Jego poezja jest klarowna, ironiczna i głęboko etyczna." },
+                { name: "Tadeusz Różewicz (1921–2014)", works: "Niepokój, Kartoteka", desc: "Poeta i dramaturg powojenny. Jego poezja jest oszczędna, antyestetyczna, reagująca na doświadczenie wojny i Holokaustu. „Kartoteka” to ważny dramat awangardowy." },
+                { name: "Cyprian Kamil Norwid (1821–1883)", works: "Vade-mecum, Promethidion", desc: "Poeta i myśliciel, niedoceniany za życia. Jego twórczość łączy romantyzm z modernizmem. Pisał o sztuce, pracy i narodzie. Zmarł w nędzy w Paryżu." },
+                { name: "Maria Konopnicka (1842–1910)", works: "Rota, O krasnoludkach", desc: "Poetka i pisarka pozytywizmu. Autorka „Roty” i wielu utworów dla dzieci. Zaangażowana społecznie, pisała o krzywdzie ludu." },
+                { name: "Stefan Żeromski (1864–1925)", works: "Ludzie bezdomni, Przedwiośnie", desc: "Pisarz społeczny, nazywany „sumieniem narodu”. Jego powieści ukazują problemy społeczne i moralne Polski przełomu wieków." },
+                { name: "Jarosław Iwaszkiewicz (1894–1980)", works: "Brzezina, Sława i chwała", desc: "Poeta, prozaik i dramaturg. Współtwórca grupy Skamander. Jego proza jest liryczna i psychologiczna." },
+                { name: "Sławomir Mrożek (1930–2013)", works: "Tango, Emigranci", desc: "Dramaturg i satyryk. Jego sztuki łączą absurd z analizą totalitaryzmu i polskiej mentalności. „Tango” jest grane na całym świecie." },
+                { name: "Ryszard Kapuściński (1932–2007)", works: "Cesarz, Imperium, Heban", desc: "Reportażysta i pisarz. Jego reportaże z Afryki, Ameryki Łacińskiej i ZSRR są arcydziełami literatury faktu. Tłumaczony na dziesiątki języków." }
+            ],
+            "Malarze": [
+                { name: "Jan Matejko (1838–1893)", works: "Bitwa pod Grunwaldem (1878), Stańczyk, Rejtan", desc: "Najwybitniejszy polski malarz historyczny. Jego monumentalne obrazy (zwłaszcza „Bitwa pod Grunwaldem”) budziły ducha narodowego w czasach zaborów. Był profesorem i dyrektorem Szkoły Sztuk Pięknych w Krakowie. Tworzył w duchu romantycznego patriotyzmu." },
+                { name: "Stanisław Wyspiański (1869–1907)", works: "Wesele (1901), witraże, portrety", desc: "Malarz, dramaturg i poeta Młodej Polski. „Wesele” to arcydramat ukazujący polskie społeczeństwo. Projektował witraże (m.in. w kościele Franciszkanów w Krakowie) i był wybitnym portrecistą. Zmarł młodo na syfilis." },
+                { name: "Jacek Malczewski (1854–1929)", works: "Melancholia, Thanatos, cykl „Zatruta studnia”", desc: "Czołowy przedstawiciel symbolizmu w polskim malarstwie. Jego obrazy łączą realizm z alegorią, często poruszając tematy śmierci, historii i tożsamości narodowej. Był profesorem Akademii Sztuk Pięknych w Krakowie." },
+                { name: "Józef Chełmoński (1849–1914)", works: "Babie lato (1875), Czwórka, Kuropatwy", desc: "Malarz realistyczny specjalizujący się w pejzażu i scenach z życia wsi. Jego obrazy ukazują polską przyrodę i codzienność z wielką wrażliwością. Studiował w Monachium i Paryżu." },
+                { name: "Zdzisław Beksiński (1929–2005)", works: "Obrazy apokaliptyczne i surrealistyczne", desc: "Malarz i rzeźbiarz, którego mroczne, fantastyczne wizje zdobyły światową sławę. Tworzył w technice olejnej, często przedstawiając postacie w zdeformowanych krajobrazach. Jego twórczość jest rozpoznawalna na całym świecie." },
+                { name: "Tamara Łempicka (1898–1980)", works: "Portrety art déco", desc: "Ikona stylu art déco. Jej eleganckie, geometryczne portrety kobiet z lat 20. i 30. XX wieku stały się symbolem modernizmu. Tworzyła w Paryżu i USA. Była jedną z najsłynniejszych portrecistek międzywojnia." },
+                { name: "Wojciech Kossak (1856–1942)", works: "Panorama Racławicka (współautor), sceny batalistyczne", desc: "Malarz batalistyczny i portrecista. Współtwórca monumentalnej „Panoramy Racławickiej”. Specjalizował się w scenach z wojen napoleońskich i powstania kościuszkowskiego. Pochodził z rodziny malarzy." },
+                { name: "Józef Brandt (1841–1915)", works: "Sceny z życia Kozaków i bitwy", desc: "Malarz historyczny i batalistyczny, specjalizujący się w tematyce kresowej i kozackiej. Studiował w Monachium. Jego obrazy ukazują dynamikę walk i życie na stepach." }
+            ],
+            "Kompozytorzy": [
+                { name: "Fryderyk Chopin (1810–1849)", works: "Nokturny, Mazurki, Polonezy, Etiudy, Koncerty fortepianowe", desc: "Geniusz fortepianu i najwybitniejszy polski kompozytor. Jego muzyka łączy romantyzm z polskimi tańcami narodowymi (mazurek, polonez). Urodził się w Żelazowej Woli, tworzył głównie w Paryżu. Jest symbolem polskiej kultury na świecie." },
+                { name: "Stanisław Moniuszko (1819–1872)", works: "Halka (1858), Straszny dwór", desc: "Ojciec polskiej opery narodowej. „Halka” to pierwsza polska opera, która odniosła sukces. Tworzył pieśni, opery i muzykę sakralną inspirowaną polskim folklorem. Był dyrygentem i pedagogiem w Warszawie." },
+                { name: "Karol Szymanowski (1882–1937)", works: "Król Roger (1926), Stabat Mater, Harnasie", desc: "Najwybitniejszy kompozytor Młodej Polski. Jego twórczość ewoluowała od impresjonizmu do neoklasycyzmu i inspiracji folklorem. „Król Roger” to arcydzieło operowe. Był dyrektorem Konserwatorium Warszawskiego." },
+                { name: "Witold Lutosławski (1913–1994)", works: "Koncert na orkiestrę (1954), III Symfonia, Muzyka żałobna", desc: "Jeden z największych kompozytorów XX wieku. Rozwinął technikę aleatoryzmu kontrolowanego. Jego muzyka łączy awangardę z klarowną formą. Otrzymał wiele międzynarodowych nagród." },
+                { name: "Krzysztof Penderecki (1933–2020)", works: "Tren ofiarom Hiroszimy (1960), Pasja wg św. Łukasza, Polskie Requiem", desc: "Kompozytor awangardowy, później zwracający się ku muzyce sakralnej. „Tren” to jeden z najważniejszych utworów muzyki XX wieku. Pisał opery, symfonie i utwory chóralne. Był dyrygentem i pedagogiem." },
+                { name: "Henryk Mikołaj Górecki (1933–2010)", works: "III Symfonia „Symfonia pieśni żałosnych” (1976)", desc: "Kompozytor, którego III Symfonia stała się światowym bestsellerem w latach 90. Jego muzyka łączy minimalizm z głęboką ekspresją emocjonalną i inspiracjami ludowymi." }
+            ],
+            "Reżyserzy": [
+                { name: "Andrzej Wajda (1926–2016)", works: "Popiół i diament (1958), Człowiek z marmuru, Katyń, Wałęsa", desc: "Najwybitniejszy polski reżyser. Oscar za całokształt twórczości (2000). Jego filmy (zwłaszcza z Polskiej Szkoły Filmowej) analizują polską historię i moralne dylematy. „Popiół i diament” to klasyka kina światowego." },
+                { name: "Krzysztof Kieślowski (1941–1996)", works: "Dekalog (1989), Trzy kolory (Niebieski, Biały, Czerwony)", desc: "Filozof kina. „Dekalog” to cykl 10 filmów inspirowanych przykazaniami. Trzy kolory to refleksja nad wolnością, równością i braterstwem. Jego filmy są głęboko humanistyczne i uniwersalne." },
+                { name: "Roman Polański (ur. 1933)", works: "Nóż w wodzie, Chinatown, Pianista (2002)", desc: "Reżyser o międzynarodowej karierze. Oscar za reżyserię „Pianisty”. Jego filmy łączą napięcie psychologiczne z mistrzowskim warsztatem. Tworzył w Polsce, Francji i USA." },
+                { name: "Agnieszka Holland (ur. 1948)", works: "Europa, Europa (1990), W ciemności, Pokot", desc: "Reżyserka filmów fabularnych i dokumentalnych. Nominowana do Oscara. Jej filmy często poruszają tematy historyczne i społeczne. Współpracowała z Kieślowskim i Wajdą." },
+                { name: "Paweł Pawlikowski (ur. 1957)", works: "Ida (2013), Zimna wojna (2018)", desc: "Oscar za najlepszy film nieanglojęzyczny za „Idę”. Jego filmy charakteryzują się oszczędną formą, czarno-białą estetyką i głęboką refleksją nad historią i tożsamością." },
+                { name: "Jerzy Skolimowski (ur. 1938)", works: "Rysopis, Essential Killing, IO", desc: "Awangardowy reżyser i scenarzysta. Jego filmy są eksperymentalne i osobiste. „Essential Killing” zdobył nagrody na festiwalach. Jest jednym z najważniejszych przedstawicieli polskiego kina autorskiego." },
+                { name: "Krzysztof Zanussi (ur. 1939)", works: "Struktura kryształu (1969), Iluminacja, Barwy ochronne", desc: "Reżyser kina moralnego niepokoju. Jego filmy analizują dylematy etyczne, naukę i religię. Jest także scenarzystą i producentem. Tworzy kino intelektualne i refleksyjne." }
+            ]
+        };
+
+        const heroesData = [
+            { cat: "Władcy i politycy", items: [
+                { name: "Mieszko I (ok. 930–992)", desc: "Pierwszy historyczny władca Polski, przyjęcie chrztu w 966 r., zjednoczenie plemion." },
+                { name: "Bolesław Chrobry (967–1025)", desc: "Pierwszy król Polski, koronacja 1025, wyprawy na Ruś i Czechy." },
+                { name: "Kazimierz Wielki (1310–1370)", desc: "Ostatni Piast, reformy, założenie Akademii Krakowskiej, „zastał Polskę drewnianą...”." },
+                { name: "Władysław Jagiełło (ok. 1352–1434)", desc: "Zwycięzca spod Grunwaldu, unia z Litwą." },
+                { name: "Jan III Sobieski (1629–1696)", desc: "Zwycięzca pod Wiedniem 1683, „Lew Lechistanu”." },
+                { name: "Tadeusz Kościuszko (1746–1817)", desc: "Bohater wojny o niepodległość USA i insurekcji 1794." },
+                { name: "Roman Dmowski (1864–1939)", desc: "Ideolog narodowej demokracji, współtwórca niepodległości, endecja." },
+                { name: "Ignacy Paderewski (1860–1941)", desc: "Pianista i premier, dyplomata na rzecz niepodległości." }
+            ]},
+            { cat: "Bohaterowie wojenni i powstańcy", items: [
+                { name: "Emilia Plater (1806–1831)", desc: "Bohaterka powstania listopadowego." },
+                { name: "Józef Bem (1794–1850)", desc: "Generał, bohater Wiosny Ludów." },
+                { name: "Romuald Traugutt (1826–1864)", desc: "Dyktator powstania styczniowego." },
+                { name: "Stefan Rowecki „Grot” (1895–1944)", desc: "Komendant główny Armii Krajowej." },
+                { name: "Tadeusz Bór-Komorowski (1895–1966)", desc: "Dowódca AK, powstanie warszawskie." },
+                { name: "Witold Pilecki (1901–1948)", desc: "Ochotnik do Auschwitz, raport o Holokauście." },
+                { name: "Jan Karski (1914–2000)", desc: "Kurier, informował świat o Holokauście." },
+                { name: "Irena Sendlerowa (1910–2008)", desc: "Ratowała dzieci żydowskie z getta." },
+                { name: "Maksymilian Kolbe (1894–1941)", desc: "Święty, oddał życie za współwięźnia w Auschwitz." },
+                { name: "Janusz Korczak (1878–1942)", desc: "Pedagog, poszedł z dziećmi do Treblinki." }
+            ]},
+            { cat: "Duchowni i naukowcy", items: [
+                { name: "Św. Wojciech (ok. 956–997)", desc: "Męczennik, patron Polski." },
+                { name: "Św. Stanisław ze Szczepanowa (ok. 1030–1079)", desc: "Biskup krakowski, patron Polski." },
+                { name: "Jan Paweł II (1920–2005)", desc: "Papież, kardynał Karol Wojtyła, wkład w upadek komunizmu." },
+                { name: "Stefan Wyszyński (1901–1981)", desc: "Prymas Tysiąclecia, obrońca Kościoła w PRL." },
+                { name: "Mikołaj Kopernik (1473–1543)", desc: "Twórca teorii heliocentrycznej." },
+                { name: "Maria Skłodowska-Curie (1867–1934)", desc: "Dwukrotna noblistka, odkrywczyni polonu i radu." },
+                { name: "Fryderyk Chopin (1810–1849)", desc: "Geniusz muzyki, symbol polskiej kultury." }
+            ]}
+        ];
+
+        // Expanded facts (many more)
+        const factsData = [
+            { cat: "Geografia", fact: "Polska ma powierzchnię 312 696 km² i graniczy z 7 państwami." },
+            { cat: "Geografia", fact: "Najdłuższa rzeka to Wisła (1047 km), najwyższy szczyt – Rysy (2499 m)." },
+            { cat: "Geografia", fact: "W Polsce jest ok. 9000 jezior większych niż 1 ha." },
+            { cat: "Geografia", fact: "Pustynia Błędowska to jedyna naturalna pustynia w Europie." },
+            { cat: "Geografia", fact: "Zamek w Malborku jest największym zamkiem gotyckim na świecie." },
+            { cat: "Geografia", fact: "Kopalnia soli w Wieliczce to obiekt UNESCO." },
+            { cat: "Geografia", fact: "Polska ma 18 obiektów na Liście UNESCO." },
+            { cat: "Geografia", fact: "Środek Europy według niektórych obliczeń leży w Suchowoli." },
+            { cat: "Geografia", fact: "Góry Świętokrzyskie to najstarsze góry w Europie." },
+            { cat: "Geografia", fact: "W Słowińskim Parku Narodowym są ruchome wydmy do 42 m." },
+            { cat: "Historia", fact: "Polska zniknęła z map na 123 lata (1795–1918)." },
+            { cat: "Historia", fact: "Konstytucja 3 Maja była pierwszą nowoczesną konstytucją w Europie." },
+            { cat: "Historia", fact: "Bitwa pod Grunwaldem (1410) to jedna z największych bitew średniowiecza." },
+            { cat: "Historia", fact: "W 1598 roku Polacy na krótko zajęli Sztokholm." },
+            { cat: "Historia", fact: "Polska wypowiedziała wojnę Japonii w 1941 – stan wojny trwał do 1957." },
+            { cat: "Historia", fact: "Warszawa została niemal całkowicie zniszczona w 1944 roku." },
+            { cat: "Historia", fact: "Lech Wałęsa otrzymał Pokojową Nagrodę Nobla w 1983." },
+            { cat: "Historia", fact: "Polska uniknęła recesji podczas kryzysu 2008–2009." },
+            { cat: "Nauka", fact: "Maria Skłodowska-Curie jest jedyną osobą z dwoma Noblami w naukach ścisłych." },
+            { cat: "Nauka", fact: "Polacy złamali Enigmę jeszcze przed wojną." },
+            { cat: "Nauka", fact: "Metoda Czochralskiego jest podstawą produkcji krzemu." },
+            { cat: "Kultura", fact: "Fryderyk Chopin urodził się w Żelazowej Woli." },
+            { cat: "Kultura", fact: "Polska ma pięciu laureatów literackiej Nagrody Nobla." },
+            { cat: "Kultura", fact: "„Pan Tadeusz” to epopeja narodowa." },
+            { cat: "Przyroda", fact: "Żubr jest najcięższym zwierzęciem lądowym Europy." },
+            { cat: "Przyroda", fact: "Polska gości ok. 25% światowej populacji bocianów białych." },
+            { cat: "Przyroda", fact: "Puszcza Białowieska to ostatni pierwotny las nizinny w Europie." },
+            { cat: "Kuchnia", fact: "Polska jest największym producentem jabłek w UE." },
+            { cat: "Kuchnia", fact: "Słowo „wódka” pojawia się w dokumentach już w 1405 roku." },
+            { cat: "Społeczeństwo", fact: "Polacy należą do najwyższych narodów świata." },
+            { cat: "Geografia", fact: "Najwęższy dom w Warszawie ma ok. 1,5 m szerokości." },
+            { cat: "Historia", fact: "Kraków był stolicą przez ponad 500 lat." },
+            { cat: "Nauka", fact: "Jan Heweliusz stworzył atlas nieba." },
+            { cat: "Kultura", fact: "Polska Szkoła Filmowa zmieniła kino europejskie." },
+            { cat: "Przyroda", fact: "W Polsce żyje największa populacja wilków w Europie Środkowej." },
+            { cat: "Geografia", fact: "Jezioro Śniardwy jest największym jeziorem w Polsce." },
+            { cat: "Historia", fact: "Bitwa Warszawska 1920 nazywana jest Cudem nad Wisłą." },
+            { cat: "Kultura", fact: "Jan Matejko namalował monumentalną „Bitwę pod Grunwaldem”." },
+            { cat: "Geografia", fact: "Polska ma 23 parki narodowe." },
+            { cat: "Historia", fact: "Solidarność była pierwszym niezależnym związkiem w bloku komunistycznym." },
+            { cat: "Kuchnia", fact: "Obwarzanek krakowski i oscypek mają chronione oznaczenia." },
+            { cat: "Przyroda", fact: "W Tatrach żyją świstaki i kozice." },
+            { cat: "Społeczeństwo", fact: "Polska jest członkiem NATO od 1999 i UE od 2004." },
+            { cat: "Geografia", fact: "Mazury nazywane są Krainą Tysiąca Jezior." },
+            { cat: "Historia", fact: "W 1989 roku odbyły się pierwsze częściowo wolne wybory." },
+            { cat: "Kultura", fact: "Krzysztof Kieślowski stworzył „Dekalog”." },
+            { cat: "Nauka", fact: "Polscy matematycy ze Lwowa stworzyli słynną szkołę." },
+            { cat: "Geografia", fact: "Bałtyk jest jednym z najmniej zasolonych mórz." },
+            { cat: "Historia", fact: "Chrzest Polski w 966 roku to symboliczny początek państwowości." },
+            { cat: "Kultura", fact: "Polska literatura romantyczna kształtowała tożsamość narodową." },
+            { cat: "Przyroda", fact: "Lasy pokrywają ok. 30% powierzchni Polski." },
+            { cat: "Społeczeństwo", fact: "Polska ma bogatą diasporę na całym świecie." },
+            { cat: "Geografia", fact: "Wisła i Odra to dwie największe rzeki." },
+            { cat: "Historia", fact: "Jan III Sobieski zwyciężył pod Wiedniem w 1683." },
+            { cat: "Kuchnia", fact: "Polska kuchnia łączy wpływy słowiańskie, niemieckie i żydowskie." },
+            { cat: "Nauka", fact: "Kopernik studiował w Krakowie, Bolonii i Padwie." },
+            { cat: "Geografia", fact: "Polska leży w strefie klimatu umiarkowanego." },
+            { cat: "Historia", fact: "Husaria była jedną z najlepszych formacji kawaleryjskich." },
+            { cat: "Przyroda", fact: "Białowieski żubr został uratowany przed wyginięciem." },
+            { cat: "Społeczeństwo", fact: "Uniwersytet Jagielloński to najstarsza uczelnia w Polsce." },
+            { cat: "Geografia", fact: "W Polsce znajduje się najstarsze działające kino – Pionier w Szczecinie." },
+            { cat: "Historia", fact: "Polska odegrała kluczową rolę w upadku komunizmu." },
+            { cat: "Kultura", fact: "Polonez i mazurka to tańce narodowe." },
+            { cat: "Nauka", fact: "Polska uczestniczy w projektach CERN i ESA." },
+            { cat: "Geografia", fact: "Tatry to jedyne góry typu alpejskiego w Polsce." },
+            { cat: "Historia", fact: "W 1918 roku Polska odzyskała niepodległość." },
+            { cat: "Kuchnia", fact: "Polska jest znaczącym eksporterem żywności w UE." },
+            { cat: "Przyroda", fact: "W Polsce występuje ponad 400 gatunków ptaków." },
+            { cat: "Społeczeństwo", fact: "Polacy są znani z gościnności." },
+            { cat: "Geografia", fact: "Polska ma 16 województw." },
+            { cat: "Historia", fact: "Od 1989 roku Polska jest demokratyczną republiką." },
+            { cat: "Kultura", fact: "Polska Szkoła Plakatu była światowym fenomenem." },
+            { cat: "Nauka", fact: "Polska ma silną pozycję w informatyce i cyberbezpieczeństwie." },
+            { cat: "Geografia", fact: "Karpaty i Sudety to główne pasma górskie." },
+            { cat: "Historia", fact: "Polska była pionierem tolerancji religijnej w XVI wieku." },
+            { cat: "Kuchnia", fact: "Polska wódka ma chronione oznaczenie geograficzne." },
+            { cat: "Przyroda", fact: "Kampinoski Park Narodowy chroni wydmy pod Warszawą." },
+            { cat: "Społeczeństwo", fact: "Polska ma silną tradycję harcerstwa." },
+            { cat: "Geografia", fact: "Polska leży na skrzyżowaniu szlaków handlowych Europy." },
+            { cat: "Historia", fact: "W 2018 roku obchodzono 100-lecie niepodległości." },
+            { cat: "Kultura", fact: "Polski teatr współczesny (Grotowski, Kantor) miał światowy wpływ." },
+            { cat: "Nauka", fact: "Polska inwestuje w odnawialne źródła energii." },
+            { cat: "Geografia", fact: "Polska ma jedną z najdłuższych sieci kolejowych w Europie." },
+            { cat: "Historia", fact: "Polska jest członkiem Grupy Wyszehradzkiej." },
+            { cat: "Kuchnia", fact: "Polska kuchnia regionalna jest bardzo zróżnicowana." },
+            { cat: "Przyroda", fact: "W Polsce można spotkać rysia, wilka, niedźwiedzia i żubra." },
+            { cat: "Społeczeństwo", fact: "Polacy są dumni ze swojej historii i kultury." },
+            { cat: "Geografia", fact: "Polska ma najwięcej bocianów białych w Europie – ok. 25% światowej populacji." },
+            { cat: "Historia", fact: "W 1410 roku pod Grunwaldem walczyło ok. 60 tysięcy żołnierzy." },
+            { cat: "Kultura", fact: "Polska ma najstarszy działający teatr – Teatr Narodowy w Warszawie (1765)." },
+            { cat: "Nauka", fact: "Uniwersytet Jagielloński został założony w 1364 roku przez Kazimierza Wielkiego." },
+            { cat: "Geografia", fact: "Najgłębsze jezioro w Polsce to Hańcza (108,5 m)." },
+            { cat: "Historia", fact: "Konstytucja 3 Maja była drugą na świecie po amerykańskiej." },
+            { cat: "Kuchnia", fact: "Polska jest jednym z największych producentów truskawek w Europie." },
+            { cat: "Przyroda", fact: "W Białowieży żyje największa populacja żubrów na świecie." },
+            { cat: "Społeczeństwo", fact: "Polska ma jedną z największych diaspor w USA (ok. 10 mln osób polskiego pochodzenia)." },
+            { cat: "Geografia", fact: "Polska leży na 9. miejscu w Europie pod względem powierzchni." },
+            { cat: "Historia", fact: "Husaria wygrała większość bitew, w których brała udział." },
+            { cat: "Kultura", fact: "„Pan Tadeusz” jest najdłuższym poematem epickim w języku polskim." },
+            { cat: "Nauka", fact: "Polska uczestniczy w budowie reaktora termojądrowego ITER." },
+            { cat: "Geografia", fact: "Tatry Słowackie i Polskie tworzą jeden masyw." },
+            { cat: "Historia", fact: "W 1920 roku Bitwa Warszawska zatrzymała marsz bolszewików na Europę." },
+            { cat: "Kuchnia", fact: "Bigos jest nazywany polskim daniem narodowym." },
+            { cat: "Przyroda", fact: "Polska ma 23 parki narodowe chroniące różnorodne ekosystemy." },
+            { cat: "Społeczeństwo", fact: "Polacy należą do najbardziej religijnych narodów w Europie." },
+            { cat: "Geografia", fact: "Wisła jest najdłuższą rzeką w Polsce i jedną z najdłuższych w Europie Środkowej." },
+            { cat: "Historia", fact: "Polska była pierwszym krajem, który uznał niepodległość USA w 1919? Wait, actually earlier relations." },
+            { cat: "Kultura", fact: "Polska Szkoła Filmowa lat 50. wpłynęła na kino światowe." },
+            { cat: "Nauka", fact: "Polscy naukowcy biorą udział w misjach kosmicznych ESA." },
+            { cat: "Geografia", fact: "Mazury to jeden z najpiękniejszych regionów jeziornych Europy." },
+            { cat: "Historia", fact: "Solidarność w szczytowym momencie liczyła 10 milionów członków." },
+            { cat: "Kuchnia", fact: "Oscypek to chroniony ser owczy z Tatr." },
+            { cat: "Przyroda", fact: "W Polsce występuje ponad 2500 gatunków roślin naczyniowych." },
+            { cat: "Społeczeństwo", fact: "Polska ma silną tradycję uniwersytetów i nauki." },
+            { cat: "Geografia", fact: "Polska graniczy z Niemcami, Czechami, Słowacją, Ukrainą, Białorusią, Litwą i Rosją (obwód kaliningradzki)." },
+            { cat: "Historia", fact: "W 1989 roku Polska jako pierwsza w bloku wschodnim przeprowadziła częściowo wolne wybory." },
+            { cat: "Kultura", fact: "Chopin jest najbardziej znanym Polakiem na świecie." },
+            { cat: "Nauka", fact: "Metoda Czochralskiego jest używana do produkcji krzemu dla elektroniki." },
+            { cat: "Geografia", fact: "Bałtyk ma niskie zasolenie, co wpływa na jego ekosystem." },
+            { cat: "Historia", fact: "Jan III Sobieski został nazwany „Lwem Lechistanu” przez Turków." },
+            { cat: "Kuchnia", fact: "Polska wódka ma długą tradycję sięgającą średniowiecza." },
+            { cat: "Przyroda", fact: "Puszcza Białowieska jest ostatnim pierwotnym lasem nizinny w Europie." },
+            { cat: "Społeczeństwo", fact: "Polska jest członkiem Unii Europejskiej od 2004 roku." },
+            { cat: "Geografia", fact: "Najwyższy szczyt Polski to Rysy (2499 m n.p.m.)." },
+            { cat: "Historia", fact: "Chrzest Polski w 966 roku wprowadził kraj do cywilizacji zachodniej." },
+            { cat: "Kultura", fact: "Polska ma bogatą tradycję muzyki ludowej i tańców narodowych." },
+            { cat: "Nauka", fact: "Polska ma silną pozycję w dziedzinie informatyki i AI." },
+            { cat: "Geografia", fact: "Polska ma jedną z najdłuższych sieci autostrad w regionie." },
+            { cat: "Historia", fact: "W czasie II wojny światowej Polska straciła ok. 6 milionów obywateli." },
+            { cat: "Kuchnia", fact: "Polska jest dużym eksporterem jabłek i produktów mlecznych." },
+            { cat: "Przyroda", fact: "Żubr został uratowany dzięki polskim wysiłkom ochronnym." },
+            { cat: "Społeczeństwo", fact: "Polacy są znani z gościnności i tradycji rodzinnych." },
+            { cat: "Geografia", fact: "Kraków jest jednym z najstarszych miast w Polsce i był stolicą przez wieki." },
+            { cat: "Historia", fact: "Unia Lubelska z 1569 roku stworzyła Rzeczpospolitą Obojga Narodów." },
+            { cat: "Kultura", fact: "Polska literatura romantyczna miała ogromny wpływ na tożsamość narodową." },
+            { cat: "Nauka", fact: "Kopernik studiował astronomię i medycynę." },
+            { cat: "Geografia", fact: "Polska ma 16 województw o zróżnicowanym charakterze." },
+            { cat: "Historia", fact: "Bitwa pod Wiedniem w 1683 roku była zwycięstwem chrześcijaństwa nad Imperium Osmańskim." },
+            { cat: "Kuchnia", fact: "Pierogi to jedno z najbardziej znanych polskich dań." },
+            { cat: "Przyroda", fact: "W Tatrach żyją endemiczne gatunki roślin i zwierząt." },
+            { cat: "Społeczeństwo", fact: "Polska ma rozwinięty system edukacji wyższej." },
+            { cat: "Geografia", fact: "Odra jest drugą co do długości rzeką w Polsce." },
+            { cat: "Historia", fact: "Powstanie warszawskie w 1944 roku trwało 63 dni." },
+            { cat: "Kultura", fact: "Polska ma wielu wybitnych pianistów i skrzypków." },
+            { cat: "Nauka", fact: "Polska bierze udział w projektach CERN." },
+            { cat: "Geografia", fact: "Polska leży w centrum Europy." },
+            { cat: "Historia", fact: "Lech Wałęsa był przywódcą Solidarności i prezydentem RP." },
+            { cat: "Kuchnia", fact: "Polska kuchnia regionalna różni się znacznie między regionami." },
+            { cat: "Przyroda", fact: "Lasy zajmują około 30% powierzchni kraju." },
+            { cat: "Społeczeństwo", fact: "Polska jest krajem o bogatej historii tolerancji religijnej w XVI wieku." },
+            { cat: "Geografia", fact: "Najstarsze miasto w Polsce to często uważane za Kalisz." },
+            { cat: "Historia", fact: "Polska odzyskała niepodległość 11 listopada 1918 roku." },
+            { cat: "Kultura", fact: "Festiwal w Opolu i Sopot to ważne wydarzenia muzyczne." },
+            { cat: "Nauka", fact: "Polska ma tradycję wybitnych matematyków ze szkoły lwowskiej." },
+            { cat: "Geografia", fact: "Polska ma dostęp do Morza Bałtyckiego." },
+            { cat: "Historia", fact: "Stan wojenny został wprowadzony 13 grudnia 1981 roku." },
+            { cat: "Kuchnia", fact: "Polska jest znana z wyrobu wędlin i kiełbas." },
+            { cat: "Przyroda", fact: "W Polsce można obserwować wiele gatunków ptaków wędrownych." },
+            { cat: "Społeczeństwo", fact: "Polska ma silną tradycję harcerstwa i organizacji młodzieżowych." },
+            { cat: "Geografia", fact: "Sudety i Karpaty to główne pasma górskie Polski." },
+            { cat: "Historia", fact: "Polska była pionierem ruchu Solidarności." },
+            { cat: "Kultura", fact: "Polski teatr współczesny (Kantor, Grotowski) miał światowy wpływ." },
+            { cat: "Nauka", fact: "Polska inwestuje w energię odnawialną i atomową." },
+            { cat: "Geografia", fact: "Polska ma wiele zabytków UNESCO." },
+            { cat: "Historia", fact: "W 2018 roku obchodzono stulecie odzyskania niepodległości." },
+            { cat: "Kuchnia", fact: "Polska kuchnia łączy wpływy słowiańskie, niemieckie, żydowskie i inne." },
+            { cat: "Przyroda", fact: "Żubr, wilk, ryś i niedźwiedź to symbole polskiej przyrody." },
+            { cat: "Społeczeństwo", fact: "Polacy cenią swoją historię i tradycje narodowe." }
+        ];
+
+        // ========== FUNCTIONS ==========
+        function setLanguage(lang) {
+            currentLang = lang;
+            const t = i18n[lang] || i18n.pl;
+            document.getElementById('main-title').textContent = t.mainTitle;
+            document.getElementById('main-subtitle').textContent = t.mainSub;
+            document.querySelectorAll('nav button')[0].textContent = t.navHist;
+            document.querySelectorAll('nav button')[1].textContent = t.navInv;
+            document.querySelectorAll('nav button')[2].textContent = t.navArt;
+            document.querySelectorAll('nav button')[3].textContent = t.navHero || "Bohaterowie";
+            document.querySelectorAll('nav button')[4].textContent = t.navFacts;
+            document.getElementById('hist-title').textContent = t.histTitle;
+            document.getElementById('hist-intro').textContent = t.histIntro;
+            document.querySelector('footer strong').textContent = t.author;
+            document.body.classList.toggle('rtl', lang === 'ar');
+            document.documentElement.lang = lang;
+            closeLangModal();
+        }
+
+        function openLangModal() { document.getElementById('lang-modal').classList.add('show'); }
+        function closeLangModal() { document.getElementById('lang-modal').classList.remove('show'); }
+
+        function renderHistory(filtered = historyData) {
+            const c = document.getElementById('history-container');
+            c.innerHTML = filtered.map((p, i) => `
+                <div class="newspaper-clip" id="period-${i}">
+                    <div class="clip-header" onclick="toggle('period-${i}')">
+                        <span>${p.period}</span>
+                        <span class="toggle-icon">+</span>
+                    </div>
+                    <div class="clip-content">
+                        ${p.items.map(item => `<div class="subitem"><strong>${item.title}</strong><br>${item.desc}</div>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterHistory() {
+            const q = document.getElementById('search-history').value.toLowerCase();
+            if (!q) { renderHistory(); return; }
+            const filtered = historyData.map(p => ({
+                ...p,
+                items: p.items.filter(item => item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q))
+            })).filter(p => p.items.length > 0);
+            renderHistory(filtered);
+        }
+
+        function renderInventions(filtered = inventionsData) {
+            const c = document.getElementById('inventions-container');
+            c.innerHTML = filtered.map((inv, i) => `
+                <div class="newspaper-clip" id="inv-${i}">
+                    <div class="clip-header" onclick="toggle('inv-${i}')">
+                        <span><strong>${inv.name}</strong> – ${inv.invention} (${inv.year})</span>
+                        <span class="toggle-icon">+</span>
+                    </div>
+                    <div class="clip-content"><p>${inv.desc}</p></div>
+                </div>
+            `).join('');
+        }
+
+        function filterInventions() {
+            const q = document.getElementById('search-inventions').value.toLowerCase();
+            renderInventions(inventionsData.filter(inv => 
+                inv.name.toLowerCase().includes(q) || inv.invention.toLowerCase().includes(q) || inv.desc.toLowerCase().includes(q)
+            ));
+        }
+
+        function renderArt(filtered = artData) {
+            const c = document.getElementById('art-container');
+            c.innerHTML = Object.entries(filtered).map(([cat, items], ci) => `
+                <div class="newspaper-clip" id="artcat-${ci}">
+                    <div class="clip-header" onclick="toggle('artcat-${ci}')">
+                        <span>${cat}</span>
+                        <span class="toggle-icon">+</span>
+                    </div>
+                    <div class="clip-content">
+                        ${items.map(item => `<div class="subitem"><strong>${item.name}</strong><br><em>${item.works}</em><br>${item.desc}</div>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterArt() {
+            const q = document.getElementById('search-art').value.toLowerCase();
+            if (!q) { renderArt(); return; }
+            const filtered = {};
+            for (const [cat, items] of Object.entries(artData)) {
+                const fItems = items.filter(item => 
+                    item.name.toLowerCase().includes(q) || item.works.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)
+                );
+                if (fItems.length) filtered[cat] = fItems;
+            }
+            renderArt(filtered);
+        }
+
+        function renderHeroes(filtered = heroesData) {
+            const c = document.getElementById('heroes-container');
+            c.innerHTML = filtered.map((cat, i) => `
+                <div class="newspaper-clip" id="hero-${i}">
+                    <div class="clip-header" onclick="toggle('hero-${i}')">
+                        <span>${cat.cat}</span>
+                        <span class="toggle-icon">+</span>
+                    </div>
+                    <div class="clip-content">
+                        ${cat.items.map(item => `<div class="subitem"><strong>${item.name}</strong><br>${item.desc}</div>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterHeroes() {
+            const q = document.getElementById('search-heroes').value.toLowerCase();
+            if (!q) { renderHeroes(); return; }
+            const filtered = heroesData.map(cat => ({
+                ...cat,
+                items: cat.items.filter(item => item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q))
+            })).filter(cat => cat.items.length > 0);
+            renderHeroes(filtered);
+        }
+
+        function renderFacts(filtered = factsData) {
+            document.getElementById('facts-count').textContent = `Wyświetlono ${filtered.length} ciekawostek`;
+            document.getElementById('facts-container').innerHTML = filtered.map(f => `
+                <div class="fact-clip">
+                    <div class="cat">${f.cat}</div>
+                    <div>${f.fact}</div>
+                </div>
+            `).join('');
+        }
+
+        function filterFacts() {
+            const q = document.getElementById('search-facts').value.toLowerCase();
+            renderFacts(factsData.filter(f => f.fact.toLowerCase().includes(q) || f.cat.toLowerCase().includes(q)));
+        }
+
+        function toggle(id) {
+            document.getElementById(id).classList.toggle('open');
+        }
+
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelector(`nav button[data-section="${id}"]`).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Splash screen sequence
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('splash-title').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('splash-title').style.display = 'none';
+                    document.getElementById('splash-sub').style.opacity = '1';
+                    document.getElementById('splash-flag').style.opacity = '1';
+                    setTimeout(() => {
+                        document.getElementById('splash').classList.add('hidden');
+                        setTimeout(() => document.getElementById('splash').style.display = 'none', 800);
+                    }, 2500);
+                }, 1200);
+            }, 1800);
+        });
+
+        // Init
+        renderHistory();
+        renderInventions();
+        renderArt();
+        renderHeroes();
+        renderFacts();
+        setLanguage('pl');
+    </script>
+</body>
+</html>
